@@ -1,6 +1,7 @@
 export type UserRole = 'renter' | 'owner' | 'admin'
 
-export type AccountStatus = 'active' | 'pending_verification' | 'suspended' | 'deactivated'
+export type AccountStatus =
+  'active' | 'pending_verification' | 'suspended' | 'deactivated'
 
 export interface User {
   id: string
@@ -39,6 +40,5 @@ export interface RegisterPayload {
   phone: string
   password: string
   confirmPassword: string
-  role: Extract<UserRole, 'renter' | 'owner'>
   acceptedTerms: boolean
 }

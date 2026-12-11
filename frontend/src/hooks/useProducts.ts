@@ -30,9 +30,7 @@ export function useProducts(filters?: ProductFilterParams) {
       setProducts(response.data)
       setMeta(response.meta)
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to load equipment.',
-      )
+      setError(err instanceof Error ? err.message : 'Failed to load equipment.')
     } finally {
       setIsLoading(false)
     }

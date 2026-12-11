@@ -162,7 +162,9 @@ function ProductDetailPage() {
                       className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center"
                     >
                       <dt className="font-medium text-slate-500">{spec.key}</dt>
-                      <dd className="font-medium text-slate-900">{spec.value}</dd>
+                      <dd className="font-medium text-slate-900">
+                        {spec.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -219,7 +221,10 @@ function ProductDetailPage() {
                   {product.title}
                 </h1>
                 <div className="mt-2 flex items-center gap-2 text-sm text-slate-500">
-                  <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <MapPin
+                    className="h-4 w-4 text-slate-400"
+                    aria-hidden="true"
+                  />
                   <span>{product.location}</span>
                 </div>
               </div>
@@ -241,7 +246,10 @@ function ProductDetailPage() {
               {/* Booking Panel UI (Visual only — no booking logic) */}
               <div className="space-y-3 border-t border-border-subtle pt-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <Calendar className="h-4 w-4 text-accent-600" aria-hidden="true" />
+                  <Calendar
+                    className="h-4 w-4 text-accent-600"
+                    aria-hidden="true"
+                  />
                   <span>Select Rental Dates</span>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -388,9 +396,7 @@ function ProductDetailPage() {
 
       {/* Related Products Section */}
       <section className="space-y-5">
-        <h2 className="text-xl font-bold text-slate-900">
-          Related Equipment
-        </h2>
+        <h2 className="text-xl font-bold text-slate-900">Related Equipment</h2>
         <ProductGrid
           products={relatedProducts.filter((p) => p.id !== product.id)}
           emptyTitle="No related equipment available"

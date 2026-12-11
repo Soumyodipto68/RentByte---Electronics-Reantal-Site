@@ -6,10 +6,17 @@ import {
   Users,
 } from 'lucide-react'
 import { Outlet, createFileRoute } from '@tanstack/react-router'
+import { AccessDeniedView } from '#/components/layout/AccessDeniedView'
 import { DashboardShell } from '#/components/layout/DashboardShell'
 import type { DashboardNavItem } from '#/components/layout/DashboardShell'
+import { isAdminAuthenticated } from '#/services/auth-session'
 
 export const Route = createFileRoute('/admin')({
+  beforeLoad: () => {
+    return {
+      isAdminAuthorized: isAdminAuthenticated(),
+    }
+  },
   component: AdminDashboardLayout,
 })
 
@@ -43,6 +50,12 @@ const adminNavItems: ReadonlyArray<DashboardNavItem> = [
 ]
 
 function AdminDashboardLayout() {
+  const { isAdminAuthorized } = Route.useRouteContext()
+
+  if (!isAdminAuthorized) {
+    return <AccessDeniedView />
+  }
+
   return (
     <DashboardShell
       portalLabel="Admin"

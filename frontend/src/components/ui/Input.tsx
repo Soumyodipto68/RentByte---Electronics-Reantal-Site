@@ -51,7 +51,9 @@ export function Input({
             'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-slate-500',
             leftIcon ? 'pl-9' : '',
             rightIcon ? 'pr-9' : '',
-            error ? 'border-red-500 focus:border-red-600 focus:ring-red-500/15' : 'border-border-strong',
+            error
+              ? 'border-red-500 focus:border-red-600 focus:ring-red-500/15'
+              : 'border-border-strong',
             className,
           )}
           {...props}

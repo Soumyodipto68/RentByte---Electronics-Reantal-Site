@@ -1,9 +1,5 @@
 export type RentalStatus =
-  | 'pending'
-  | 'confirmed'
-  | 'active'
-  | 'completed'
-  | 'cancelled'
+  'pending' | 'confirmed' | 'active' | 'completed' | 'cancelled'
 
 export type DisputeStatus = 'open' | 'under_review' | 'resolved' | 'closed'
 

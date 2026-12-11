@@ -21,7 +21,11 @@ function CategoryDetailPage() {
           description="The requested equipment category does not exist."
           action={
             <Link to="/categories">
-              <Button variant="primary" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+              <Button
+                variant="primary"
+                size="sm"
+                leftIcon={<ArrowLeft className="h-4 w-4" />}
+              >
                 All Categories
               </Button>
             </Link>

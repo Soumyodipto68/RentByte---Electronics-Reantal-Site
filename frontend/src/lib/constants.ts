@@ -12,31 +12,36 @@ export const EQUIPMENT_CATEGORIES: ReadonlyArray<CategoryMeta> = [
     slug: 'laptops',
     label: 'Laptops',
     shortLabel: 'Laptops',
-    description: 'Windows workstations and Apple MacBooks for development, design, and study.',
+    description:
+      'Windows workstations and Apple MacBooks for development, design, and study.',
   },
   {
     slug: 'mini-pcs',
     label: 'Mini PCs',
     shortLabel: 'Mini PCs',
-    description: 'Compact desktop powerhouses for home labs, studios, and portable setups.',
+    description:
+      'Compact desktop powerhouses for home labs, studios, and portable setups.',
   },
   {
     slug: 'tablets',
     label: 'Tablets',
     shortLabel: 'Tablets',
-    description: 'iPads, drawing tablets, and pro slates for illustration, notes, and field work.',
+    description:
+      'iPads, drawing tablets, and pro slates for illustration, notes, and field work.',
   },
   {
     slug: 'cameras',
     label: 'Cameras',
     shortLabel: 'Cameras',
-    description: 'Mirrorless, DSLR, and cinema bodies for shoots, events, and travel.',
+    description:
+      'Mirrorless, DSLR, and cinema bodies for shoots, events, and travel.',
   },
   {
     slug: 'tripods-stabilizers',
     label: 'Tripods & Stabilizers',
     shortLabel: 'Tripods & Gimbals',
-    description: 'Carbon tripods, monopods, and 3-axis gimbals for steady capture.',
+    description:
+      'Carbon tripods, monopods, and 3-axis gimbals for steady capture.',
   },
   {
     slug: 'camera-lenses',
@@ -48,13 +53,15 @@ export const EQUIPMENT_CATEGORIES: ReadonlyArray<CategoryMeta> = [
     slug: 'computer-peripherals',
     label: 'Computer Peripherals',
     shortLabel: 'Peripherals',
-    description: 'Monitors, mechanical keyboards, audio interfaces, and docking stations.',
+    description:
+      'Monitors, mechanical keyboards, audio interfaces, and docking stations.',
   },
   {
     slug: 'other-digital-equipment',
     label: 'Other Digital Equipment',
     shortLabel: 'Other Tech',
-    description: 'VR headsets, gaming consoles, portable SSD arrays, and specialized gear.',
+    description:
+      'VR headsets, gaming consoles, portable SSD arrays, and specialized gear.',
   },
 ] as const
 

@@ -8,9 +8,11 @@ export type EquipmentCategory =
   | 'computer-peripherals'
   | 'other-digital-equipment'
 
-export type ProductCondition = 'brand_new' | 'like_new' | 'excellent' | 'good' | 'fair'
+export type ProductCondition =
+  'brand_new' | 'like_new' | 'excellent' | 'good' | 'fair'
 
-export type ListingStatus = 'draft' | 'pending_review' | 'active' | 'paused' | 'rejected'
+export type ListingStatus =
+  'draft' | 'pending_review' | 'active' | 'paused' | 'rejected'
 
 export interface ProductSpecification {
   key: string
@@ -75,10 +77,7 @@ export interface ProductFormValues {
 }
 
 export type ProductSortOption =
-  | 'newest'
-  | 'price_asc'
-  | 'price_desc'
-  | 'rating_desc'
+  'newest' | 'price_asc' | 'price_desc' | 'rating_desc'
 
 export interface ProductFilterParams {
   query?: string

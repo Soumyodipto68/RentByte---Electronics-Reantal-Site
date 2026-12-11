@@ -23,8 +23,8 @@ export function Pagination({
       className={cn('flex items-center justify-between gap-4', className)}
     >
       <p className="text-sm text-slate-500">
-        Page <span className="font-medium text-slate-900">{currentPage}</span> of{' '}
-        <span className="font-medium text-slate-900">{totalPages}</span>
+        Page <span className="font-medium text-slate-900">{currentPage}</span>{' '}
+        of <span className="font-medium text-slate-900">{totalPages}</span>
       </p>
       <div className="flex items-center gap-2">
         <Button

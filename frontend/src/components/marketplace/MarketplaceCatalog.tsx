@@ -35,7 +35,9 @@ export function MarketplaceCatalog({
 
   const handleReset = () => {
     setFilters({
-      category: hideCategoryFilter ? initialFilters?.category ?? 'all' : 'all',
+      category: hideCategoryFilter
+        ? (initialFilters?.category ?? 'all')
+        : 'all',
       condition: 'all',
       sortBy: 'newest',
       page: 1,
@@ -181,9 +183,7 @@ export function MarketplaceCatalog({
             <Pagination
               currentPage={meta.currentPage}
               totalPages={meta.lastPage}
-              onPageChange={(page) =>
-                setFilters((prev) => ({ ...prev, page }))
-              }
+              onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
             />
           )}
         </div>

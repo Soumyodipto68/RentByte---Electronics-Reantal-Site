@@ -7,10 +7,7 @@ export function Skeleton({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'animate-pulse rounded-lg bg-slate-200/75',
-        className,
-      )}
+      className={cn('animate-pulse rounded-lg bg-slate-200/75', className)}
       {...props}
     />
   )
@@ -59,7 +56,10 @@ export function TableSkeleton({
   return (
     <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-card">
       <div className="border-b border-border-subtle bg-surface-subtle px-5 py-3.5">
-        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        <div
+          className="grid gap-4"
+          style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+        >
           {Array.from({ length: columns }).map((_col, colIdx) => (
             <Skeleton key={colIdx} className="h-4 w-24" />
           ))}
@@ -70,7 +70,9 @@ export function TableSkeleton({
           <div
             key={rowIdx}
             className="grid gap-4 px-5 py-4"
-            style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+            style={{
+              gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            }}
           >
             {Array.from({ length: columns }).map((_cell, colIdx) => (
               <Skeleton key={colIdx} className="h-4 w-full max-w-[140px]" />

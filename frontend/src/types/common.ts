@@ -23,7 +23,8 @@ export interface BreadcrumbItem {
   to?: string
 }
 
-export type AsyncStatus = 'idle' | 'loading' | 'success' | 'error' | 'not_connected'
+export type AsyncStatus =
+  'idle' | 'loading' | 'success' | 'error' | 'not_connected'
 
 export interface AsyncDataState<T> {
   status: AsyncStatus

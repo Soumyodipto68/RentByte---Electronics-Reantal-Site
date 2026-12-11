@@ -131,7 +131,10 @@ function HomePage() {
 
             <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-medium text-slate-500">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-accent-600" aria-hidden="true" />
+                <ShieldCheck
+                  className="h-4 w-4 text-accent-600"
+                  aria-hidden="true"
+                />
                 Verified Equipment Specs
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -139,7 +142,10 @@ function HomePage() {
                 Transparent Security Deposits
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <UserCheck className="h-4 w-4 text-accent-600" aria-hidden="true" />
+                <UserCheck
+                  className="h-4 w-4 text-accent-600"
+                  aria-hidden="true"
+                />
                 Built for Renters &amp; Owners
               </span>
             </div>
@@ -159,21 +165,30 @@ function HomePage() {
 
               <div className="mt-6 grid grid-cols-2 gap-3.5">
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-                  <Laptop className="h-6 w-6 text-accent-200" aria-hidden="true" />
+                  <Laptop
+                    className="h-6 w-6 text-accent-200"
+                    aria-hidden="true"
+                  />
                   <p className="mt-3 text-sm font-semibold">Laptops</p>
                   <p className="mt-0.5 text-xs text-slate-300">
                     MacBooks &amp; Workstations
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-                  <Camera className="h-6 w-6 text-accent-200" aria-hidden="true" />
+                  <Camera
+                    className="h-6 w-6 text-accent-200"
+                    aria-hidden="true"
+                  />
                   <p className="mt-3 text-sm font-semibold">Cameras</p>
                   <p className="mt-0.5 text-xs text-slate-300">
                     Mirrorless &amp; Cinema
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-                  <Tablet className="h-6 w-6 text-accent-200" aria-hidden="true" />
+                  <Tablet
+                    className="h-6 w-6 text-accent-200"
+                    aria-hidden="true"
+                  />
                   <p className="mt-3 text-sm font-semibold">Tablets</p>
                   <p className="mt-0.5 text-xs text-slate-300">
                     Creative &amp; Pro Slates

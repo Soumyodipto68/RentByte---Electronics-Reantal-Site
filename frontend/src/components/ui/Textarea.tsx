@@ -41,7 +41,9 @@ export function Textarea({
           'w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400',
           'transition-colors duration-150 focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/15',
           'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-slate-500',
-          error ? 'border-red-500 focus:border-red-600 focus:ring-red-500/15' : 'border-border-strong',
+          error
+            ? 'border-red-500 focus:border-red-600 focus:ring-red-500/15'
+            : 'border-border-strong',
           className,
         )}
         {...props}

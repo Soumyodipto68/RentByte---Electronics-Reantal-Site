@@ -11,7 +11,11 @@ export class ApiRequestError extends Error {
   readonly status: number
   readonly errors?: Record<string, string[]>
 
-  constructor(message: string, status: number, errors?: Record<string, string[]>) {
+  constructor(
+    message: string,
+    status: number,
+    errors?: Record<string, string[]>,
+  ) {
     super(message)
     this.name = 'ApiRequestError'
     this.status = status
@@ -24,7 +28,8 @@ export interface RequestOptions extends Omit<RequestInit, 'body'> {
   params?: Record<string, string | number | boolean | undefined>
 }
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? ''
+const API_BASE_URL =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? ''
 
 export function isBackendConfigured(): boolean {
   return API_BASE_URL.length > 0
@@ -64,11 +69,15 @@ export async function apiRequest<TResponse>(
       ...headers,
     },
     credentials: 'include',
-    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+    body:
+      body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
   })
 
   if (!response.ok) {
-    let payload: { message?: string; errors?: Record<string, string[]> } | null = null
+    let payload: {
+      message?: string
+      errors?: Record<string, string[]>
+    } | null = null
     try {
       payload = (await response.json()) as {
         message?: string

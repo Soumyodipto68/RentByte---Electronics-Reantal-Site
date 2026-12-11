@@ -16,14 +16,20 @@ export const rentalService = {
   },
 
   listOwnerTransactions(): Promise<PaginatedResponse<Transaction>> {
-    return apiRequest<PaginatedResponse<Transaction>>('/api/v1/owner/transactions', {
-      method: 'GET',
-    })
+    return apiRequest<PaginatedResponse<Transaction>>(
+      '/api/v1/owner/transactions',
+      {
+        method: 'GET',
+      },
+    )
   },
 
   cancelRental(rentalId: string): Promise<void> {
-    return apiRequest<void>(`/api/v1/renter/rentals/${encodeURIComponent(rentalId)}/cancel`, {
-      method: 'POST',
-    })
+    return apiRequest<void>(
+      `/api/v1/renter/rentals/${encodeURIComponent(rentalId)}/cancel`,
+      {
+        method: 'POST',
+      },
+    )
   },
 }

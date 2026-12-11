@@ -22,7 +22,9 @@ const categoryIcons: Record<EquipmentCategory, ReactNode> = {
   'tripods-stabilizers': <Video className="h-5 w-5" aria-hidden="true" />,
   'camera-lenses': <Aperture className="h-5 w-5" aria-hidden="true" />,
   'computer-peripherals': <Keyboard className="h-5 w-5" aria-hidden="true" />,
-  'other-digital-equipment': <Gamepad2 className="h-5 w-5" aria-hidden="true" />,
+  'other-digital-equipment': (
+    <Gamepad2 className="h-5 w-5" aria-hidden="true" />
+  ),
 }
 
 export interface CategoryCardProps {

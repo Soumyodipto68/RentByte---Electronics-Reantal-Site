@@ -42,8 +42,11 @@ export const userService = {
   },
 
   removeFromWishlist(productId: string): Promise<void> {
-    return apiRequest<void>(`/api/v1/wishlist/${encodeURIComponent(productId)}`, {
-      method: 'DELETE',
-    })
+    return apiRequest<void>(
+      `/api/v1/wishlist/${encodeURIComponent(productId)}`,
+      {
+        method: 'DELETE',
+      },
+    )
   },
 }

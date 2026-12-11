@@ -35,7 +35,10 @@ export function DashboardShell({
         <Badge variant={portalBadgeVariant}>{portalLabel}</Badge>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label={`${portalLabel} navigation`}>
+      <nav
+        className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
+        aria-label={`${portalLabel} navigation`}
+      >
         {navItems.map((item) => (
           <Link
             key={item.to}

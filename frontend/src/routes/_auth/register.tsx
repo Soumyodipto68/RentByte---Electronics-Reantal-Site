@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Laptop, Lock, Mail, Phone, User, UserCheck } from 'lucide-react'
+import { Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
@@ -15,7 +15,6 @@ import {
 } from '#/components/ui'
 import { validateRegisterForm } from '#/features/auth/validation'
 import type { FormErrors } from '#/features/auth/validation'
-import { cn } from '#/lib/cn'
 import { isBackendConfigured } from '#/services/api-client'
 import type { RegisterPayload } from '#/types/user'
 
@@ -30,7 +29,6 @@ function RegisterPage() {
     phone: '',
     password: '',
     confirmPassword: '',
-    role: 'renter',
     acceptedTerms: false,
   })
   const [errors, setErrors] = useState<FormErrors<RegisterPayload>>({})
@@ -57,7 +55,7 @@ function RegisterPage() {
       <CardHeader className="text-center">
         <CardTitle className="text-xl">Create your RentByte account</CardTitle>
         <CardDescription>
-          Join as a renter to access gear or as an owner to list equipment.
+          Sign up with a single account to rent equipment or list your own gear.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -66,62 +64,6 @@ function RegisterPage() {
         )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          {/* Account Type Selector */}
-          <div className="space-y-1.5">
-            <span className="block text-sm font-medium text-slate-800">
-              Account Type <span className="text-red-600">*</span>
-            </span>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setValues((prev) => ({ ...prev, role: 'renter' }))}
-                className={cn(
-                  'flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-all',
-                  values.role === 'renter'
-                    ? 'border-accent-600 bg-accent-50/70 ring-2 ring-accent-600/15'
-                    : 'border-border-subtle bg-white hover:border-border-strong',
-                )}
-              >
-                <UserCheck
-                  className={cn(
-                    'h-4 w-4',
-                    values.role === 'renter' ? 'text-accent-600' : 'text-slate-500',
-                  )}
-                />
-                <span className="text-sm font-semibold text-slate-900">
-                  Renter
-                </span>
-                <span className="text-xs text-slate-500">
-                  Rent tech equipment
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setValues((prev) => ({ ...prev, role: 'owner' }))}
-                className={cn(
-                  'flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-all',
-                  values.role === 'owner'
-                    ? 'border-accent-600 bg-accent-50/70 ring-2 ring-accent-600/15'
-                    : 'border-border-subtle bg-white hover:border-border-strong',
-                )}
-              >
-                <Laptop
-                  className={cn(
-                    'h-4 w-4',
-                    values.role === 'owner' ? 'text-accent-600' : 'text-slate-500',
-                  )}
-                />
-                <span className="text-sm font-semibold text-slate-900">
-                  Owner
-                </span>
-                <span className="text-xs text-slate-500">
-                  List &amp; rent out gear
-                </span>
-              </button>
-            </div>
-          </div>
-
           <Input
             label="Full Name"
             placeholder="Alex Johnson"
@@ -146,7 +88,8 @@ function RegisterPage() {
             value={values.email}
             onChange={(e) => {
               setValues((prev) => ({ ...prev, email: e.target.value }))
-              if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }))
+              if (errors.email)
+                setErrors((prev) => ({ ...prev, email: undefined }))
             }}
             error={errors.email}
             leftIcon={<Mail className="h-4 w-4" />}
@@ -161,7 +104,8 @@ function RegisterPage() {
             value={values.phone}
             onChange={(e) => {
               setValues((prev) => ({ ...prev, phone: e.target.value }))
-              if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }))
+              if (errors.phone)
+                setErrors((prev) => ({ ...prev, phone: undefined }))
             }}
             error={errors.phone}
             leftIcon={<Phone className="h-4 w-4" />}
@@ -205,7 +149,10 @@ function RegisterPage() {
             required
             value={values.confirmPassword}
             onChange={(e) => {
-              setValues((prev) => ({ ...prev, confirmPassword: e.target.value }))
+              setValues((prev) => ({
+                ...prev,
+                confirmPassword: e.target.value,
+              }))
               if (errors.confirmPassword)
                 setErrors((prev) => ({ ...prev, confirmPassword: undefined }))
             }}

@@ -23,7 +23,10 @@ export function FilterSidebar({
     >
       <div className="flex items-center justify-between border-b border-border-subtle pb-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-          <SlidersHorizontal className="h-4 w-4 text-brand-700" aria-hidden="true" />
+          <SlidersHorizontal
+            className="h-4 w-4 text-brand-700"
+            aria-hidden="true"
+          />
           <span>Filters</span>
         </div>
         <Button

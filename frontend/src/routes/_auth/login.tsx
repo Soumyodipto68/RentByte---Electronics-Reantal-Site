@@ -73,7 +73,8 @@ function LoginPage() {
               value={values.email}
               onChange={(e) => {
                 setValues((prev) => ({ ...prev, email: e.target.value }))
-                if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }))
+                if (errors.email)
+                  setErrors((prev) => ({ ...prev, email: undefined }))
               }}
               error={errors.email}
               leftIcon={<Mail className="h-4 w-4" />}
@@ -114,7 +115,10 @@ function LoginPage() {
                 label="Remember me"
                 checked={values.rememberMe}
                 onChange={(e) =>
-                  setValues((prev) => ({ ...prev, rememberMe: e.target.checked }))
+                  setValues((prev) => ({
+                    ...prev,
+                    rememberMe: e.target.checked,
+                  }))
                 }
               />
               <button
@@ -126,7 +130,12 @@ function LoginPage() {
               </button>
             </div>
 
-            <Button type="submit" variant="primary" size="lg" className="w-full">
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              className="w-full"
+            >
               Login
             </Button>
           </form>
@@ -147,11 +156,7 @@ function LoginPage() {
             className="w-full"
             onClick={() => setSubmittedNotice(true)}
           >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"

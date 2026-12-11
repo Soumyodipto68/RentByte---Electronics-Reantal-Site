@@ -18,10 +18,24 @@ import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicExploreRouteImport } from './routes/_public/explore'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminBookingsRouteImport } from './routes/admin/bookings'
+import { Route as AdminDisputesRouteImport } from './routes/admin/disputes'
+import { Route as AdminListingsRouteImport } from './routes/admin/listings'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
+import { Route as DashboardRentalsRouteImport } from './routes/dashboard/rentals'
+import { Route as DashboardWishlistRouteImport } from './routes/dashboard/wishlist'
+import { Route as OwnerIndexRouteImport } from './routes/owner/index'
+import { Route as OwnerBookingsRouteImport } from './routes/owner/bookings'
+import { Route as OwnerEarningsRouteImport } from './routes/owner/earnings'
 import { Route as PublicCategoriesIndexRouteImport } from './routes/_public/categories/index'
 import { Route as PublicCategoriesCategorySlugRouteImport } from './routes/_public/categories/$categorySlug'
 import { Route as PublicProductsProductIdRouteImport } from './routes/_public/products/$productId'
+import { Route as OwnerListingsIndexRouteImport } from './routes/owner/listings/index'
 import { Route as OwnerListingsNewRouteImport } from './routes/owner/listings/new'
+import { Route as OwnerListingsListingIdEditRouteImport } from './routes/owner/listings/$listingId/edit'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -66,6 +80,66 @@ const PublicExploreRoute = PublicExploreRouteImport.update({
   path: '/explore',
   getParentRoute: () => PublicRoute,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBookingsRoute = AdminBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDisputesRoute = AdminDisputesRouteImport.update({
+  id: '/disputes',
+  path: '/disputes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminListingsRoute = AdminListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardRentalsRoute = DashboardRentalsRouteImport.update({
+  id: '/rentals',
+  path: '/rentals',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWishlistRoute = DashboardWishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const OwnerIndexRoute = OwnerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerBookingsRoute = OwnerBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerEarningsRoute = OwnerEarningsRouteImport.update({
+  id: '/earnings',
+  path: '/earnings',
+  getParentRoute: () => OwnerRoute,
+} as any)
 const PublicCategoriesIndexRoute = PublicCategoriesIndexRouteImport.update({
   id: '/categories/',
   path: '/categories/',
@@ -82,53 +156,103 @@ const PublicProductsProductIdRoute = PublicProductsProductIdRouteImport.update({
   path: '/products/$productId',
   getParentRoute: () => PublicRoute,
 } as any)
+const OwnerListingsIndexRoute = OwnerListingsIndexRouteImport.update({
+  id: '/listings/',
+  path: '/listings/',
+  getParentRoute: () => OwnerRoute,
+} as any)
 const OwnerListingsNewRoute = OwnerListingsNewRouteImport.update({
   id: '/listings/new',
   path: '/listings/new',
   getParentRoute: () => OwnerRoute,
 } as any)
+const OwnerListingsListingIdEditRoute =
+  OwnerListingsListingIdEditRouteImport.update({
+    id: '/listings/$listingId/edit',
+    path: '/listings/$listingId/edit',
+    getParentRoute: () => OwnerRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
-  '/admin': typeof AdminRoute
-  '/dashboard': typeof DashboardRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
   '/owner': typeof OwnerRouteWithChildren
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/explore': typeof PublicExploreRoute
+  '/admin/bookings': typeof AdminBookingsRoute
+  '/admin/disputes': typeof AdminDisputesRoute
+  '/admin/listings': typeof AdminListingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/rentals': typeof DashboardRentalsRoute
+  '/dashboard/wishlist': typeof DashboardWishlistRoute
+  '/owner/bookings': typeof OwnerBookingsRoute
+  '/owner/earnings': typeof OwnerEarningsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/owner/': typeof OwnerIndexRoute
   '/categories/$categorySlug': typeof PublicCategoriesCategorySlugRoute
   '/products/$productId': typeof PublicProductsProductIdRoute
   '/owner/listings/new': typeof OwnerListingsNewRoute
   '/categories/': typeof PublicCategoriesIndexRoute
+  '/owner/listings/': typeof OwnerListingsIndexRoute
+  '/owner/listings/$listingId/edit': typeof OwnerListingsListingIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
-  '/admin': typeof AdminRoute
-  '/dashboard': typeof DashboardRoute
-  '/owner': typeof OwnerRouteWithChildren
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/explore': typeof PublicExploreRoute
+  '/admin/bookings': typeof AdminBookingsRoute
+  '/admin/disputes': typeof AdminDisputesRoute
+  '/admin/listings': typeof AdminListingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/rentals': typeof DashboardRentalsRoute
+  '/dashboard/wishlist': typeof DashboardWishlistRoute
+  '/owner/bookings': typeof OwnerBookingsRoute
+  '/owner/earnings': typeof OwnerEarningsRoute
+  '/admin': typeof AdminIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/owner': typeof OwnerIndexRoute
   '/categories/$categorySlug': typeof PublicCategoriesCategorySlugRoute
   '/products/$productId': typeof PublicProductsProductIdRoute
   '/owner/listings/new': typeof OwnerListingsNewRoute
   '/categories': typeof PublicCategoriesIndexRoute
+  '/owner/listings': typeof OwnerListingsIndexRoute
+  '/owner/listings/$listingId/edit': typeof OwnerListingsListingIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_auth': typeof AuthRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
-  '/admin': typeof AdminRoute
-  '/dashboard': typeof DashboardRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
   '/owner': typeof OwnerRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
   '/_public/explore': typeof PublicExploreRoute
+  '/admin/bookings': typeof AdminBookingsRoute
+  '/admin/disputes': typeof AdminDisputesRoute
+  '/admin/listings': typeof AdminListingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/rentals': typeof DashboardRentalsRoute
+  '/dashboard/wishlist': typeof DashboardWishlistRoute
+  '/owner/bookings': typeof OwnerBookingsRoute
+  '/owner/earnings': typeof OwnerEarningsRoute
   '/_public/': typeof PublicIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/owner/': typeof OwnerIndexRoute
   '/_public/categories/$categorySlug': typeof PublicCategoriesCategorySlugRoute
   '/_public/products/$productId': typeof PublicProductsProductIdRoute
   '/owner/listings/new': typeof OwnerListingsNewRoute
   '/_public/categories/': typeof PublicCategoriesIndexRoute
+  '/owner/listings/': typeof OwnerListingsIndexRoute
+  '/owner/listings/$listingId/edit': typeof OwnerListingsListingIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,23 +264,48 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/explore'
+    | '/admin/bookings'
+    | '/admin/disputes'
+    | '/admin/listings'
+    | '/admin/users'
+    | '/dashboard/profile'
+    | '/dashboard/rentals'
+    | '/dashboard/wishlist'
+    | '/owner/bookings'
+    | '/owner/earnings'
+    | '/admin/'
+    | '/dashboard/'
+    | '/owner/'
     | '/categories/$categorySlug'
     | '/products/$productId'
     | '/owner/listings/new'
     | '/categories/'
+    | '/owner/listings/'
+    | '/owner/listings/$listingId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
-    | '/dashboard'
-    | '/owner'
     | '/login'
     | '/register'
     | '/explore'
+    | '/admin/bookings'
+    | '/admin/disputes'
+    | '/admin/listings'
+    | '/admin/users'
+    | '/dashboard/profile'
+    | '/dashboard/rentals'
+    | '/dashboard/wishlist'
+    | '/owner/bookings'
+    | '/owner/earnings'
+    | '/admin'
+    | '/dashboard'
+    | '/owner'
     | '/categories/$categorySlug'
     | '/products/$productId'
     | '/owner/listings/new'
     | '/categories'
+    | '/owner/listings'
+    | '/owner/listings/$listingId/edit'
   id:
     | '__root__'
     | '/_auth'
@@ -167,18 +316,32 @@ export interface FileRouteTypes {
     | '/_auth/login'
     | '/_auth/register'
     | '/_public/explore'
+    | '/admin/bookings'
+    | '/admin/disputes'
+    | '/admin/listings'
+    | '/admin/users'
+    | '/dashboard/profile'
+    | '/dashboard/rentals'
+    | '/dashboard/wishlist'
+    | '/owner/bookings'
+    | '/owner/earnings'
     | '/_public/'
+    | '/admin/'
+    | '/dashboard/'
+    | '/owner/'
     | '/_public/categories/$categorySlug'
     | '/_public/products/$productId'
     | '/owner/listings/new'
     | '/_public/categories/'
+    | '/owner/listings/'
+    | '/owner/listings/$listingId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
-  AdminRoute: typeof AdminRoute
-  DashboardRoute: typeof DashboardRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  DashboardRoute: typeof DashboardRouteWithChildren
   OwnerRoute: typeof OwnerRouteWithChildren
 }
 
@@ -247,6 +410,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicExploreRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bookings': {
+      id: '/admin/bookings'
+      path: '/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AdminBookingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/disputes': {
+      id: '/admin/disputes'
+      path: '/disputes'
+      fullPath: '/admin/disputes'
+      preLoaderRoute: typeof AdminDisputesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/listings': {
+      id: '/admin/listings'
+      path: '/listings'
+      fullPath: '/admin/listings'
+      preLoaderRoute: typeof AdminListingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/profile': {
+      id: '/dashboard/profile'
+      path: '/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof DashboardProfileRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/rentals': {
+      id: '/dashboard/rentals'
+      path: '/rentals'
+      fullPath: '/dashboard/rentals'
+      preLoaderRoute: typeof DashboardRentalsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/wishlist': {
+      id: '/dashboard/wishlist'
+      path: '/wishlist'
+      fullPath: '/dashboard/wishlist'
+      preLoaderRoute: typeof DashboardWishlistRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/owner/': {
+      id: '/owner/'
+      path: '/'
+      fullPath: '/owner/'
+      preLoaderRoute: typeof OwnerIndexRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/bookings': {
+      id: '/owner/bookings'
+      path: '/bookings'
+      fullPath: '/owner/bookings'
+      preLoaderRoute: typeof OwnerBookingsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/earnings': {
+      id: '/owner/earnings'
+      path: '/earnings'
+      fullPath: '/owner/earnings'
+      preLoaderRoute: typeof OwnerEarningsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
     '/_public/categories/': {
       id: '/_public/categories/'
       path: '/categories'
@@ -268,11 +515,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicProductsProductIdRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/owner/listings/': {
+      id: '/owner/listings/'
+      path: '/listings'
+      fullPath: '/owner/listings/'
+      preLoaderRoute: typeof OwnerListingsIndexRouteImport
+      parentRoute: typeof OwnerRoute
+    }
     '/owner/listings/new': {
       id: '/owner/listings/new'
       path: '/listings/new'
       fullPath: '/owner/listings/new'
       preLoaderRoute: typeof OwnerListingsNewRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/listings/$listingId/edit': {
+      id: '/owner/listings/$listingId/edit'
+      path: '/listings/$listingId/edit'
+      fullPath: '/owner/listings/$listingId/edit'
+      preLoaderRoute: typeof OwnerListingsListingIdEditRouteImport
       parentRoute: typeof OwnerRoute
     }
   }
@@ -309,12 +570,58 @@ const PublicRouteChildren: PublicRouteChildren = {
 const PublicRouteWithChildren =
   PublicRoute._addFileChildren(PublicRouteChildren)
 
+interface AdminRouteChildren {
+  AdminBookingsRoute: typeof AdminBookingsRoute
+  AdminDisputesRoute: typeof AdminDisputesRoute
+  AdminListingsRoute: typeof AdminListingsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBookingsRoute: AdminBookingsRoute,
+  AdminDisputesRoute: AdminDisputesRoute,
+  AdminListingsRoute: AdminListingsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface DashboardRouteChildren {
+  DashboardProfileRoute: typeof DashboardProfileRoute
+  DashboardRentalsRoute: typeof DashboardRentalsRoute
+  DashboardWishlistRoute: typeof DashboardWishlistRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardProfileRoute: DashboardProfileRoute,
+  DashboardRentalsRoute: DashboardRentalsRoute,
+  DashboardWishlistRoute: DashboardWishlistRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 interface OwnerRouteChildren {
+  OwnerBookingsRoute: typeof OwnerBookingsRoute
+  OwnerEarningsRoute: typeof OwnerEarningsRoute
+  OwnerIndexRoute: typeof OwnerIndexRoute
   OwnerListingsNewRoute: typeof OwnerListingsNewRoute
+  OwnerListingsIndexRoute: typeof OwnerListingsIndexRoute
+  OwnerListingsListingIdEditRoute: typeof OwnerListingsListingIdEditRoute
 }
 
 const OwnerRouteChildren: OwnerRouteChildren = {
+  OwnerBookingsRoute: OwnerBookingsRoute,
+  OwnerEarningsRoute: OwnerEarningsRoute,
+  OwnerIndexRoute: OwnerIndexRoute,
   OwnerListingsNewRoute: OwnerListingsNewRoute,
+  OwnerListingsIndexRoute: OwnerListingsIndexRoute,
+  OwnerListingsListingIdEditRoute: OwnerListingsListingIdEditRoute,
 }
 
 const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
@@ -322,8 +629,8 @@ const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
-  AdminRoute: AdminRoute,
-  DashboardRoute: DashboardRoute,
+  AdminRoute: AdminRouteWithChildren,
+  DashboardRoute: DashboardRouteWithChildren,
   OwnerRoute: OwnerRouteWithChildren,
 }
 export const routeTree = rootRouteImport

@@ -18,16 +18,22 @@ export const adminService = {
   },
 
   approveListing(listingId: string): Promise<void> {
-    return apiRequest<void>(`/api/v1/admin/listings/${encodeURIComponent(listingId)}/approve`, {
-      method: 'POST',
-    })
+    return apiRequest<void>(
+      `/api/v1/admin/listings/${encodeURIComponent(listingId)}/approve`,
+      {
+        method: 'POST',
+      },
+    )
   },
 
   rejectListing(listingId: string, reason?: string): Promise<void> {
-    return apiRequest<void>(`/api/v1/admin/listings/${encodeURIComponent(listingId)}/reject`, {
-      method: 'POST',
-      body: { reason },
-    })
+    return apiRequest<void>(
+      `/api/v1/admin/listings/${encodeURIComponent(listingId)}/reject`,
+      {
+        method: 'POST',
+        body: { reason },
+      },
+    )
   },
 
   listBookings(): Promise<PaginatedResponse<Rental>> {

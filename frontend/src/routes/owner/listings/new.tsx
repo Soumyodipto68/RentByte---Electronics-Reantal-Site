@@ -1,18 +1,38 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent } from '#/components/ui'
+import { ArrowLeft } from 'lucide-react'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { ProductForm } from '#/components/forms/ProductForm'
+import { PageHeader } from '#/components/layout/PageHeader'
+import { Button } from '#/components/ui'
 
 export const Route = createFileRoute('/owner/listings/new')({
-  component: AddProductPlaceholder,
+  component: AddProductPage,
 })
 
-function AddProductPlaceholder() {
+function AddProductPage() {
+  const navigate = useNavigate()
+
   return (
-    <Card>
-      <CardContent>
-        <p className="text-sm text-slate-600">
-          Add Product listing form will be implemented in Milestone 5.
-        </p>
-      </CardContent>
-    </Card>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <PageHeader
+        title="Add New Equipment"
+        description="Fill in equipment specifications, pricing, and pickup location."
+        actions={
+          <Link to="/owner/listings">
+            <Button
+              variant="outline"
+              size="sm"
+              leftIcon={<ArrowLeft className="h-4 w-4" />}
+            >
+              Back to Listings
+            </Button>
+          </Link>
+        }
+      />
+
+      <ProductForm
+        mode="create"
+        onCancel={() => void navigate({ to: '/owner/listings' })}
+      />
+    </div>
   )
 }

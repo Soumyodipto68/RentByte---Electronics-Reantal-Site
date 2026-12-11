@@ -75,7 +75,10 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
 
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <MapPin
+                className="h-3.5 w-3.5 text-slate-400"
+                aria-hidden="true"
+              />
               {product.location}
             </span>
             {product.rating !== undefined && (

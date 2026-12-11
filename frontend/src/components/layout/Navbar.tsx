@@ -6,7 +6,12 @@ import { cn } from '#/lib/cn'
 import { Logo } from './Logo'
 
 type NavLinkItem =
-  | { kind: 'route'; label: string; to: '/' | '/explore' | '/categories'; exact: boolean }
+  | {
+      kind: 'route'
+      label: string
+      to: '/' | '/explore' | '/categories'
+      exact: boolean
+    }
   | { kind: 'anchor'; label: string; href: string }
 
 const navLinks: ReadonlyArray<NavLinkItem> = [
@@ -24,7 +29,10 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo to="/" />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav
+          className="hidden items-center gap-1 md:flex"
+          aria-label="Main navigation"
+        >
           {navLinks.map((item) =>
             item.kind === 'anchor' ? (
               <a
@@ -70,7 +78,11 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-surface-muted md:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
         </button>
       </div>
 
@@ -108,12 +120,20 @@ export function Navbar() {
             ),
           )}
           <div className="flex items-center gap-2 border-t border-border-subtle pt-3">
-            <Link to="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
+            <Link
+              to="/login"
+              className="flex-1"
+              onClick={() => setMobileOpen(false)}
+            >
               <Button variant="outline" size="sm" className="w-full">
                 Login
               </Button>
             </Link>
-            <Link to="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
+            <Link
+              to="/register"
+              className="flex-1"
+              onClick={() => setMobileOpen(false)}
+            >
               <Button variant="primary" size="sm" className="w-full">
                 Sign Up
               </Button>

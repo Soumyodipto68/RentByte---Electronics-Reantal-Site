@@ -46,7 +46,9 @@ export function Select({
             'h-10 w-full appearance-none rounded-lg border bg-white py-2 pl-3 pr-9 text-sm text-slate-900',
             'transition-colors duration-150 focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/15',
             'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-slate-500',
-            error ? 'border-red-500 focus:border-red-600 focus:ring-red-500/15' : 'border-border-strong',
+            error
+              ? 'border-red-500 focus:border-red-600 focus:ring-red-500/15'
+              : 'border-border-strong',
             className,
           )}
           {...props}

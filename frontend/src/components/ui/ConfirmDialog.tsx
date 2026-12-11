@@ -62,7 +62,9 @@ export function ConfirmDialog({
         </div>
         <div className="space-y-1.5">
           <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-          <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+          <p className="text-sm leading-relaxed text-slate-600">
+            {description}
+          </p>
           {notice && (
             <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
               {notice}
