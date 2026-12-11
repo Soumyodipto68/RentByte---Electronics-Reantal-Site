@@ -1,0 +1,55 @@
+import {
+  AlertOctagon,
+  CalendarRange,
+  LayoutDashboard,
+  PackageSearch,
+  Users,
+} from 'lucide-react'
+import { Outlet, createFileRoute } from '@tanstack/react-router'
+import { DashboardShell } from '#/components/layout/DashboardShell'
+import type { DashboardNavItem } from '#/components/layout/DashboardShell'
+
+export const Route = createFileRoute('/admin')({
+  component: AdminDashboardLayout,
+})
+
+const adminNavItems: ReadonlyArray<DashboardNavItem> = [
+  {
+    label: 'Overview',
+    to: '/admin',
+    icon: <LayoutDashboard className="h-4.5 w-4.5" />,
+    exact: true,
+  },
+  {
+    label: 'Users',
+    to: '/admin/users',
+    icon: <Users className="h-4.5 w-4.5" />,
+  },
+  {
+    label: 'Listings',
+    to: '/admin/listings',
+    icon: <PackageSearch className="h-4.5 w-4.5" />,
+  },
+  {
+    label: 'Bookings',
+    to: '/admin/bookings',
+    icon: <CalendarRange className="h-4.5 w-4.5" />,
+  },
+  {
+    label: 'Disputes',
+    to: '/admin/disputes',
+    icon: <AlertOctagon className="h-4.5 w-4.5" />,
+  },
+]
+
+function AdminDashboardLayout() {
+  return (
+    <DashboardShell
+      portalLabel="Admin"
+      portalBadgeVariant="warning"
+      navItems={adminNavItems}
+    >
+      <Outlet />
+    </DashboardShell>
+  )
+}
