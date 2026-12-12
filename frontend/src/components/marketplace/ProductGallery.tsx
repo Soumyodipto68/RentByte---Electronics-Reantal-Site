@@ -13,7 +13,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted text-slate-400">
+      <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface-muted text-slate-400">
         <ImageOff className="h-10 w-10" aria-hidden="true" />
         <p className="mt-2 text-xs font-medium text-slate-500">
           No product images available
@@ -26,7 +26,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
 
   return (
     <div className="space-y-3">
-      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border-subtle bg-white">
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-border-subtle bg-white">
         <img
           src={activeImage.url}
           alt={activeImage.alt || title}
@@ -41,7 +41,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
               type="button"
               onClick={() => setSelectedIndex(idx)}
               className={cn(
-                'aspect-square overflow-hidden rounded-xl border bg-white transition-all',
+                'aspect-square overflow-hidden rounded-lg border bg-white transition-all',
                 idx === selectedIndex
                   ? 'border-accent-600 ring-2 ring-accent-600/20'
                   : 'border-border-subtle opacity-75 hover:opacity-100',

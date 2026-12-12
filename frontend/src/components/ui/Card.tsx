@@ -9,7 +9,7 @@ export function Card({ hoverable = false, className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-2xl border border-border-subtle bg-white shadow-card',
+        'rounded-xl border border-border-subtle bg-white shadow-card',
         hoverable &&
           'transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-card-hover',
         className,
@@ -26,7 +26,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-1 border-b border-border-subtle px-6 py-4',
+        'flex flex-col gap-1 border-b border-border-subtle px-5 py-4',
         className,
       )}
       {...props}
@@ -57,7 +57,7 @@ export function CardContent({
   className,
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-6', className)} {...props} />
+  return <div className={cn('p-5', className)} {...props} />
 }
 
 export function CardFooter({

@@ -35,11 +35,11 @@ export function StatCard({
   }
 
   return (
-    <Card className={cn(className)}>
+    <Card className={cn('group', className)}>
       <CardContent className="p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="text-sm font-medium text-slate-500">{label}</span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-800">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-900 group-hover:text-white">
             {icon}
           </span>
         </div>

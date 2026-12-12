@@ -62,7 +62,7 @@ export function Dropdown({
         <div
           role="menu"
           className={cn(
-            'absolute z-40 mt-2 w-52 rounded-xl border border-border-subtle bg-white p-1.5 shadow-card-hover',
+            'rb-dropdown-menu absolute z-40 mt-2 w-52 rounded-xl border border-border-subtle bg-white p-1.5 shadow-card-hover',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >

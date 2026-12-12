@@ -41,7 +41,7 @@ export function SearchBar({
     <form
       onSubmit={handleSubmit}
       className={cn(
-        'flex flex-col gap-3 rounded-2xl border border-border-subtle bg-white p-3 shadow-card sm:flex-row sm:items-center',
+        'flex flex-col gap-3 rounded-xl border border-border-subtle bg-white p-3 shadow-card sm:flex-row sm:items-center',
         className,
       )}
     >

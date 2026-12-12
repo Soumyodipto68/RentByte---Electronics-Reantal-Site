@@ -2,6 +2,7 @@ import { Menu, X } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button } from '#/components/ui'
+import { ThemeSwitcher } from '#/components/theme/ThemeSwitcher'
 import { cn } from '#/lib/cn'
 import { Logo } from './Logo'
 
@@ -59,6 +60,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeSwitcher />
           <Link to="/login">
             <Button variant="ghost" size="sm">
               Login
@@ -120,6 +122,7 @@ export function Navbar() {
             ),
           )}
           <div className="flex items-center gap-2 border-t border-border-subtle pt-3">
+            <ThemeSwitcher />
             <Link
               to="/login"
               className="flex-1"

@@ -54,13 +54,13 @@ export function Modal({
       aria-labelledby={title ? 'modal-title' : undefined}
     >
       <div
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs transition-opacity"
+        className="rb-modal-backdrop fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
         className={cn(
-          'relative z-10 w-full overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-modal',
+          'rb-modal-panel relative z-10 w-full overflow-hidden rounded-xl border border-border-subtle bg-white shadow-modal',
           sizeClasses[size],
         )}
       >

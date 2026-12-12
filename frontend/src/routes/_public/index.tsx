@@ -95,10 +95,10 @@ function HomePage() {
   const { products, isLoading, error, refetch } = useProducts({ perPage: 6 })
 
   return (
-    <div className="space-y-20 pb-20">
+    <div className="space-y-16 pb-16 sm:space-y-20 sm:pb-20">
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border-subtle bg-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
           <div className="space-y-6 lg:col-span-7">
             <Badge variant="primary" className="px-3 py-1">
               Peer-to-Peer Technology Equipment Marketplace
@@ -153,7 +153,7 @@ function HomePage() {
 
           {/* Hero Visual */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl border border-border-subtle bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 p-6 text-white shadow-modal sm:p-8">
+            <div className="relative rounded-xl border border-white/10 bg-brand-950 p-6 text-white shadow-modal sm:p-8">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="text-xs font-semibold uppercase tracking-wider text-brand-200">
                   Hardware Catalog
@@ -164,7 +164,7 @@ function HomePage() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3.5">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-4">
                   <Laptop
                     className="h-6 w-6 text-accent-200"
                     aria-hidden="true"
@@ -174,7 +174,7 @@ function HomePage() {
                     MacBooks &amp; Workstations
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-4">
                   <Camera
                     className="h-6 w-6 text-accent-200"
                     aria-hidden="true"
@@ -184,7 +184,7 @@ function HomePage() {
                     Mirrorless &amp; Cinema
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-4">
                   <Tablet
                     className="h-6 w-6 text-accent-200"
                     aria-hidden="true"
@@ -194,7 +194,7 @@ function HomePage() {
                     Creative &amp; Pro Slates
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-4">
                   <Cpu className="h-6 w-6 text-accent-200" aria-hidden="true" />
                   <p className="mt-3 text-sm font-semibold">Mini PCs</p>
                   <p className="mt-0.5 text-xs text-slate-300">
@@ -203,7 +203,7 @@ function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
+              <div className="mt-6 flex items-center justify-between rounded-lg border border-white/10 bg-white/10 px-4 py-3">
                 <span className="text-xs text-slate-200">
                   Ready to browse available gear?
                 </span>
@@ -239,7 +239,7 @@ function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {EQUIPMENT_CATEGORIES.map((category) => (
+          {EQUIPMENT_CATEGORIES.slice(0, 4).map((category) => (
             <CategoryCard key={category.slug} category={category} />
           ))}
         </div>
@@ -438,7 +438,7 @@ function HomePage() {
 
       {/* Become an Owner CTA */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-950 px-6 py-10 text-white shadow-card sm:px-10 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-brand-950 px-6 py-10 text-white shadow-card sm:px-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               Have unused laptops, cameras, or studio gear?

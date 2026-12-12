@@ -203,8 +203,9 @@ function ProductDetailPage() {
         </div>
 
         {/* Right Sidebar: Summary, Booking Panel UI & Owner Card */}
-        <div className="space-y-6 lg:col-span-5">
-          <Card>
+        <div className="lg:col-span-5">
+          <div className="space-y-6 lg:sticky lg:top-24">
+            <Card>
             <CardContent className="space-y-5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={product.isAvailable ? 'success' : 'neutral'}>
@@ -291,10 +292,10 @@ function ProductDetailPage() {
                 </p>
               </div>
             </CardContent>
-          </Card>
+            </Card>
 
-          {/* Owner Profile Summary */}
-          <Card>
+            {/* Owner Profile Summary */}
+            <Card>
             <CardHeader>
               <CardTitle>Equipment Owner</CardTitle>
             </CardHeader>
@@ -354,7 +355,8 @@ function ProductDetailPage() {
                 <span>Owner identity &amp; listing verified by RentByte</span>
               </div>
             </CardContent>
-          </Card>
+            </Card>
+          </div>
         </div>
       </div>
 

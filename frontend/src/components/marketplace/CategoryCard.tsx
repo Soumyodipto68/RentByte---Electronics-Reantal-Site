@@ -38,12 +38,12 @@ export function CategoryCard({ category, className }: CategoryCardProps) {
       to="/categories/$categorySlug"
       params={{ categorySlug: category.slug }}
       className={cn(
-        'group flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 shadow-card',
+        'group flex flex-col justify-between rounded-xl border border-border-subtle bg-white p-5 shadow-card',
         'transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-card-hover',
         className,
       )}
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-800 transition-colors group-hover:bg-accent-600 group-hover:text-white">
+      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-900 group-hover:text-white">
         {categoryIcons[category.slug]}
       </div>
       <div className="mt-4">

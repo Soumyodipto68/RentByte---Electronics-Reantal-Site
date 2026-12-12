@@ -16,7 +16,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-900 text-white hover:bg-brand-800 active:bg-brand-950 shadow-xs border border-transparent',
+    'bg-brand-900 text-white hover:bg-brand-800 active:bg-brand-950 shadow-sm border border-transparent',
   secondary:
     'bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-700 shadow-xs border border-transparent',
   outline:
@@ -28,9 +28,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-10 px-4 text-sm gap-2 rounded-lg',
-  lg: 'h-11 px-5 text-sm gap-2 rounded-xl',
+  sm: 'h-9 px-3.5 text-xs gap-1.5 rounded-lg',
+  md: 'h-11 px-4 text-sm gap-2 rounded-lg',
+  lg: 'h-12 px-5 text-sm gap-2 rounded-lg',
 }
 
 export function Button({
@@ -50,8 +50,8 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex items-center justify-center font-medium transition-colors duration-150',
-        'cursor-pointer disabled:cursor-not-allowed disabled:opacity-55',
+        'inline-flex items-center justify-center font-medium transition-all duration-150',
+        'cursor-pointer active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55',
         variantClasses[variant],
         sizeClasses[size],
         className,

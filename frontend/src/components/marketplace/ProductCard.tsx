@@ -22,7 +22,7 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
   return (
     <article
       className={cn(
-        'group overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-card transition-all duration-200 hover:border-border-strong hover:shadow-card-hover',
+        'group overflow-hidden rounded-xl border border-border-subtle bg-white shadow-card transition-all duration-200 hover:border-border-strong hover:shadow-card-hover',
         viewMode === 'list' ? 'flex flex-col sm:flex-row' : 'flex flex-col',
       )}
     >
@@ -54,7 +54,7 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between p-4">
         <div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-400">

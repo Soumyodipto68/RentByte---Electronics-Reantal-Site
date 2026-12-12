@@ -46,12 +46,14 @@ export function MarketplaceCatalog({
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="space-y-2">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="rounded-xl border border-border-subtle bg-white px-5 py-6 shadow-card sm:px-6">
+        <div className="max-w-2xl space-y-2">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">
           {title}
         </h1>
         <p className="text-sm text-slate-600">{description}</p>
+        </div>
       </div>
 
       <SearchBar

@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Badge, Button, Dropdown } from '#/components/ui'
+import { ThemeSwitcher } from '#/components/theme/ThemeSwitcher'
 import { cn } from '#/lib/cn'
 import { Logo } from './Logo'
 
@@ -74,7 +75,7 @@ export function DashboardShell({
   return (
     <div className="flex min-h-screen bg-surface-subtle">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-border-subtle bg-white lg:block">
+      <aside className="hidden w-60 shrink-0 border-r border-border-subtle bg-white lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -102,7 +103,7 @@ export function DashboardShell({
 
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border-subtle bg-white/95 px-4 backdrop-blur-xs sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border-subtle bg-white/95 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
@@ -119,6 +120,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-2">
+            <ThemeSwitcher />
             <Button
               variant="ghost"
               size="sm"
@@ -157,7 +159,9 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <div className="mx-auto w-full max-w-[1600px]">{children}</div>
+        </main>
       </div>
     </div>
   )

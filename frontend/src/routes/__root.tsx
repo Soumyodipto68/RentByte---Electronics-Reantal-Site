@@ -4,6 +4,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import { NotFoundView } from '#/components/layout/NotFoundView'
+import { ThemeProvider } from '#/components/theme/ThemeProvider'
 import '../styles.css'
 
 export const Route = createRootRoute({
@@ -13,7 +14,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <>
+    <ThemeProvider>
       <Outlet />
       <TanStackDevtools
         config={{
@@ -26,6 +27,6 @@ function RootComponent() {
           },
         ]}
       />
-    </>
+    </ThemeProvider>
   )
 }

@@ -13,7 +13,7 @@ export function AccessDeniedView({
 }: AccessDeniedViewProps) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-surface-subtle px-4 py-16 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600 shadow-xs">
+      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-red-50 text-red-600 shadow-xs">
         <ShieldAlert className="h-7 w-7" aria-hidden="true" />
       </div>
       <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-red-700">

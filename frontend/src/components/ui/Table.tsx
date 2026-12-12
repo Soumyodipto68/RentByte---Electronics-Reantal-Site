@@ -49,12 +49,12 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-card',
+        'overflow-hidden rounded-xl border border-border-subtle bg-white shadow-card',
         className,
       )}
     >
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-border-subtle bg-surface-subtle">
               {columns.map((col) => (
