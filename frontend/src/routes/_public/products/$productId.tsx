@@ -9,7 +9,7 @@ import {
   Star,
   UserCheck,
 } from 'lucide-react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, redirect } from '@tanstack/react-router'
 import { useState } from 'react'
 import { ProductGallery, ProductGrid } from '#/components/marketplace'
 import {
@@ -27,8 +27,14 @@ import {
 import { useProductDetail } from '#/hooks/useProductDetail'
 import { useProducts } from '#/hooks/useProducts'
 import { API_NOT_CONNECTED_MESSAGE, PRODUCT_CONDITIONS } from '#/lib/constants'
+import { isAuthenticated } from '#/services/auth-session'
 
 export const Route = createFileRoute('/_public/products/$productId')({
+  beforeLoad: () => {
+    if (!isAuthenticated()) {
+      throw redirect({ to: '/login' })
+    }
+  },
   component: ProductDetailPage,
 })
 

@@ -1,5 +1,5 @@
 import { Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { BackendNoticeBanner } from '#/components/forms/BackendNoticeBanner'
@@ -17,12 +17,15 @@ import { validateRegisterForm } from '#/features/auth/validation'
 import type { FormErrors } from '#/features/auth/validation'
 import { isBackendConfigured } from '#/services/api-client'
 import type { RegisterPayload } from '#/types/user'
+import { setDemoSessionUser } from '#/services/auth-session'
+import { MOCK_RENTER } from '#/services/mock-data'
 
 export const Route = createFileRoute('/_auth/register')({
   component: RegisterPage,
 })
 
 function RegisterPage() {
+  const navigate = useNavigate()
   const [values, setValues] = useState<RegisterPayload>({
     fullName: '',
     email: '',
@@ -46,7 +49,13 @@ function RegisterPage() {
     }
 
     if (!isBackendConfigured()) {
-      setSubmittedNotice(true)
+      setDemoSessionUser({
+        ...MOCK_RENTER,
+        fullName: values.fullName,
+        email: values.email,
+        phone: values.phone,
+      })
+      void navigate({ to: '/profile' })
     }
   }
 

@@ -5,6 +5,7 @@ import { userService } from '#/services/user.service'
 import type { Product } from '#/types/product'
 import type { Rental } from '#/types/rental'
 import type { User } from '#/types/user'
+import { MOCK_PRODUCTS, MOCK_RENTALS, MOCK_RENTER } from '#/services/mock-data'
 
 export function useRenterRentals() {
   const [rentals, setRentals] = useState<Rental[]>([])
@@ -14,7 +15,7 @@ export function useRenterRentals() {
 
   const fetchRentals = useCallback(async () => {
     if (!backendConnected) {
-      setRentals([])
+      setRentals(MOCK_RENTALS.filter((rental) => rental.renterId === MOCK_RENTER.id))
       return
     }
     setIsLoading(true)
@@ -37,7 +38,7 @@ export function useRenterRentals() {
     rentals,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchRentals,
   }
 }
@@ -50,7 +51,7 @@ export function useWishlist() {
 
   const fetchWishlist = useCallback(async () => {
     if (!backendConnected) {
-      setItems([])
+      setItems(MOCK_PRODUCTS.filter((product) => ['prod-macbook', 'prod-camera', 'prod-ipad'].includes(product.id)))
       return
     }
     setIsLoading(true)
@@ -73,7 +74,7 @@ export function useWishlist() {
     items,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchWishlist,
   }
 }
@@ -86,7 +87,7 @@ export function useUserProfile() {
 
   const fetchProfile = useCallback(async () => {
     if (!backendConnected) {
-      setProfile(null)
+      setProfile(MOCK_RENTER)
       return
     }
     setIsLoading(true)
@@ -109,7 +110,7 @@ export function useUserProfile() {
     profile,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchProfile,
   }
 }

@@ -1,30 +1,25 @@
-import {
-  Aperture,
-  Camera,
-  Cpu,
-  Gamepad2,
-  Keyboard,
-  Laptop,
-  Tablet,
-  Video,
-} from 'lucide-react'
 import { Link } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
 import type { CategoryMeta } from '#/lib/constants'
 import { cn } from '#/lib/cn'
 import type { EquipmentCategory } from '#/types/product'
 
-const categoryIcons: Record<EquipmentCategory, ReactNode> = {
-  laptops: <Laptop className="h-5 w-5" aria-hidden="true" />,
-  'mini-pcs': <Cpu className="h-5 w-5" aria-hidden="true" />,
-  tablets: <Tablet className="h-5 w-5" aria-hidden="true" />,
-  cameras: <Camera className="h-5 w-5" aria-hidden="true" />,
-  'tripods-stabilizers': <Video className="h-5 w-5" aria-hidden="true" />,
-  'camera-lenses': <Aperture className="h-5 w-5" aria-hidden="true" />,
-  'computer-peripherals': <Keyboard className="h-5 w-5" aria-hidden="true" />,
-  'other-digital-equipment': (
-    <Gamepad2 className="h-5 w-5" aria-hidden="true" />
-  ),
+const categoryImages: Record<EquipmentCategory, string> = {
+  laptops:
+    'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80',
+  'mini-pcs':
+    'https://images.unsplash.com/photo-1593640495253-23196b27a87f?auto=format&fit=crop&w=900&q=80',
+  tablets:
+    'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80',
+  cameras:
+    'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=900&q=80',
+  'tripods-stabilizers':
+    'https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=900&q=80',
+  'camera-lenses':
+    'https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=900&q=80',
+  'computer-peripherals':
+    'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80',
+  'other-digital-equipment':
+    'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=900&q=80',
 }
 
 export interface CategoryCardProps {
@@ -38,15 +33,19 @@ export function CategoryCard({ category, className }: CategoryCardProps) {
       to="/categories/$categorySlug"
       params={{ categorySlug: category.slug }}
       className={cn(
-        'group flex flex-col justify-between rounded-xl border border-border-subtle bg-white p-5 shadow-card',
+        'group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-card',
         'transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-card-hover',
         className,
       )}
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-900 group-hover:text-white">
-        {categoryIcons[category.slug]}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
+        <img
+          src={categoryImages[category.slug]}
+          alt={`${category.label} equipment`}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </div>
-      <div className="mt-4">
+      <div className="flex-1 p-5">
         <h3 className="text-base font-semibold text-slate-900 group-hover:text-accent-700">
           {category.label}
         </h3>

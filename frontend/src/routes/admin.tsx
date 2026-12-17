@@ -5,14 +5,17 @@ import {
   PackageSearch,
   Users,
 } from 'lucide-react'
-import { Outlet, createFileRoute } from '@tanstack/react-router'
+import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 import { AccessDeniedView } from '#/components/layout/AccessDeniedView'
 import { DashboardShell } from '#/components/layout/DashboardShell'
 import type { DashboardNavItem } from '#/components/layout/DashboardShell'
-import { isAdminAuthenticated } from '#/services/auth-session'
+import { getCurrentSessionUser, isAdminAuthenticated } from '#/services/auth-session'
 
 export const Route = createFileRoute('/admin')({
   beforeLoad: () => {
+    if (!getCurrentSessionUser()) {
+      throw redirect({ to: '/login' })
+    }
     return {
       isAdminAuthorized: isAdminAuthenticated(),
     }

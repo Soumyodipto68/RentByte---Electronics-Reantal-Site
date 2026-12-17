@@ -4,6 +4,7 @@ import { isBackendConfigured } from '#/services/api-client'
 import type { Product } from '#/types/product'
 import type { Dispute, Rental } from '#/types/rental'
 import type { User } from '#/types/user'
+import { MOCK_DISPUTES, MOCK_PRODUCTS, MOCK_RENTALS, MOCK_USERS, paginated } from '#/services/mock-data'
 
 export function useAdminUsers() {
   const [users, setUsers] = useState<User[]>([])
@@ -13,7 +14,7 @@ export function useAdminUsers() {
 
   const fetchUsers = useCallback(async () => {
     if (!backendConnected) {
-      setUsers([])
+      setUsers(MOCK_USERS)
       return
     }
     setIsLoading(true)
@@ -36,7 +37,7 @@ export function useAdminUsers() {
     users,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchUsers,
   }
 }
@@ -49,7 +50,7 @@ export function useAdminListings() {
 
   const fetchListings = useCallback(async () => {
     if (!backendConnected) {
-      setListings([])
+      setListings(MOCK_PRODUCTS)
       return
     }
     setIsLoading(true)
@@ -72,7 +73,7 @@ export function useAdminListings() {
     listings,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchListings,
   }
 }
@@ -85,7 +86,7 @@ export function useAdminBookings() {
 
   const fetchBookings = useCallback(async () => {
     if (!backendConnected) {
-      setBookings([])
+      setBookings(MOCK_RENTALS)
       return
     }
     setIsLoading(true)
@@ -108,7 +109,7 @@ export function useAdminBookings() {
     bookings,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchBookings,
   }
 }
@@ -121,7 +122,7 @@ export function useAdminDisputes() {
 
   const fetchDisputes = useCallback(async () => {
     if (!backendConnected) {
-      setDisputes([])
+      setDisputes(MOCK_DISPUTES)
       return
     }
     setIsLoading(true)
@@ -144,7 +145,7 @@ export function useAdminDisputes() {
     disputes,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchDisputes,
   }
 }

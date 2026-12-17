@@ -6,7 +6,7 @@ import {
   PlusCircle,
   Wallet,
 } from 'lucide-react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, redirect } from '@tanstack/react-router'
 import {
   AnalyticsChartCard,
   RentalStatusBadge,
@@ -25,6 +25,9 @@ import {
 import { useOwnerBookings, useOwnerListings } from '#/hooks/useOwnerData'
 
 export const Route = createFileRoute('/owner/')({
+  beforeLoad: () => {
+    throw redirect({ to: '/profile' })
+  },
   component: OwnerOverviewPage,
 })
 

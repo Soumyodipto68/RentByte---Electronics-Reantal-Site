@@ -7,7 +7,7 @@ import {
   PackageCheck,
   User,
 } from 'lucide-react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, redirect } from '@tanstack/react-router'
 import { RentalStatusBadge, StatCard } from '#/components/dashboard'
 import { BackendNoticeBanner } from '#/components/forms/BackendNoticeBanner'
 import { PageHeader } from '#/components/layout/PageHeader'
@@ -24,6 +24,9 @@ import { useProducts } from '#/hooks/useProducts'
 import { useRenterRentals, useWishlist } from '#/hooks/useRenterData'
 
 export const Route = createFileRoute('/dashboard/')({
+  beforeLoad: () => {
+    throw redirect({ to: '/profile' })
+  },
   component: RenterOverviewPage,
 })
 

@@ -97,7 +97,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/dashboard"
+                  to="/profile"
                   className="transition-colors hover:text-white"
                 >
                   Renter Dashboard
@@ -105,7 +105,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/owner"
+                  to="/profile"
                   className="transition-colors hover:text-white"
                 >
                   Owner Dashboard

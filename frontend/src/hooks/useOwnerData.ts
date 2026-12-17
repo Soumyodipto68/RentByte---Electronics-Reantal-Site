@@ -4,6 +4,7 @@ import { productService } from '#/services/product.service'
 import { rentalService } from '#/services/rental.service'
 import type { Product } from '#/types/product'
 import type { Rental, Transaction } from '#/types/rental'
+import { MOCK_OWNER, MOCK_PRODUCTS, MOCK_RENTALS, MOCK_TRANSACTIONS } from '#/services/mock-data'
 
 export function useOwnerListings() {
   const [listings, setListings] = useState<Product[]>([])
@@ -13,7 +14,7 @@ export function useOwnerListings() {
 
   const fetchListings = useCallback(async () => {
     if (!backendConnected) {
-      setListings([])
+      setListings(MOCK_PRODUCTS.filter((product) => product.owner.id === MOCK_OWNER.id))
       return
     }
     setIsLoading(true)
@@ -36,7 +37,7 @@ export function useOwnerListings() {
     listings,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchListings,
   }
 }
@@ -49,7 +50,7 @@ export function useOwnerBookings() {
 
   const fetchBookings = useCallback(async () => {
     if (!backendConnected) {
-      setBookings([])
+      setBookings(MOCK_RENTALS.filter((rental) => rental.ownerId === MOCK_OWNER.id))
       return
     }
     setIsLoading(true)
@@ -72,7 +73,7 @@ export function useOwnerBookings() {
     bookings,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchBookings,
   }
 }
@@ -85,7 +86,7 @@ export function useOwnerTransactions() {
 
   const fetchTransactions = useCallback(async () => {
     if (!backendConnected) {
-      setTransactions([])
+      setTransactions(MOCK_TRANSACTIONS)
       return
     }
     setIsLoading(true)
@@ -110,7 +111,7 @@ export function useOwnerTransactions() {
     transactions,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchTransactions,
   }
 }

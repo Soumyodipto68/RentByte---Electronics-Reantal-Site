@@ -14,6 +14,7 @@ import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
@@ -30,6 +31,8 @@ import { Route as DashboardWishlistRouteImport } from './routes/dashboard/wishli
 import { Route as OwnerIndexRouteImport } from './routes/owner/index'
 import { Route as OwnerBookingsRouteImport } from './routes/owner/bookings'
 import { Route as OwnerEarningsRouteImport } from './routes/owner/earnings'
+import { Route as ProfileIndexRouteImport } from './routes/profile/index'
+import { Route as ProfileAccountRouteImport } from './routes/profile/account'
 import { Route as PublicCategoriesIndexRouteImport } from './routes/_public/categories/index'
 import { Route as PublicCategoriesCategorySlugRouteImport } from './routes/_public/categories/$categorySlug'
 import { Route as PublicProductsProductIdRouteImport } from './routes/_public/products/$productId'
@@ -58,6 +61,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const OwnerRoute = OwnerRouteImport.update({
   id: '/owner',
   path: '/owner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
@@ -140,6 +148,16 @@ const OwnerEarningsRoute = OwnerEarningsRouteImport.update({
   path: '/earnings',
   getParentRoute: () => OwnerRoute,
 } as any)
+const ProfileIndexRoute = ProfileIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProfileRoute,
+} as any)
+const ProfileAccountRoute = ProfileAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => ProfileRoute,
+} as any)
 const PublicCategoriesIndexRoute = PublicCategoriesIndexRouteImport.update({
   id: '/categories/',
   path: '/categories/',
@@ -178,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
   '/owner': typeof OwnerRouteWithChildren
+  '/profile': typeof ProfileRouteWithChildren
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/explore': typeof PublicExploreRoute
@@ -190,9 +209,11 @@ export interface FileRoutesByFullPath {
   '/dashboard/wishlist': typeof DashboardWishlistRoute
   '/owner/bookings': typeof OwnerBookingsRoute
   '/owner/earnings': typeof OwnerEarningsRoute
+  '/profile/account': typeof ProfileAccountRoute
   '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/profile/': typeof ProfileIndexRoute
   '/categories/$categorySlug': typeof PublicCategoriesCategorySlugRoute
   '/products/$productId': typeof PublicProductsProductIdRoute
   '/owner/listings/new': typeof OwnerListingsNewRoute
@@ -214,9 +235,11 @@ export interface FileRoutesByTo {
   '/dashboard/wishlist': typeof DashboardWishlistRoute
   '/owner/bookings': typeof OwnerBookingsRoute
   '/owner/earnings': typeof OwnerEarningsRoute
+  '/profile/account': typeof ProfileAccountRoute
   '/admin': typeof AdminIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/owner': typeof OwnerIndexRoute
+  '/profile': typeof ProfileIndexRoute
   '/categories/$categorySlug': typeof PublicCategoriesCategorySlugRoute
   '/products/$productId': typeof PublicProductsProductIdRoute
   '/owner/listings/new': typeof OwnerListingsNewRoute
@@ -231,6 +254,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
   '/owner': typeof OwnerRouteWithChildren
+  '/profile': typeof ProfileRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
   '/_public/explore': typeof PublicExploreRoute
@@ -243,10 +267,12 @@ export interface FileRoutesById {
   '/dashboard/wishlist': typeof DashboardWishlistRoute
   '/owner/bookings': typeof OwnerBookingsRoute
   '/owner/earnings': typeof OwnerEarningsRoute
+  '/profile/account': typeof ProfileAccountRoute
   '/_public/': typeof PublicIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/profile/': typeof ProfileIndexRoute
   '/_public/categories/$categorySlug': typeof PublicCategoriesCategorySlugRoute
   '/_public/products/$productId': typeof PublicProductsProductIdRoute
   '/owner/listings/new': typeof OwnerListingsNewRoute
@@ -261,6 +287,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/owner'
+    | '/profile'
     | '/login'
     | '/register'
     | '/explore'
@@ -273,9 +300,11 @@ export interface FileRouteTypes {
     | '/dashboard/wishlist'
     | '/owner/bookings'
     | '/owner/earnings'
+    | '/profile/account'
     | '/admin/'
     | '/dashboard/'
     | '/owner/'
+    | '/profile/'
     | '/categories/$categorySlug'
     | '/products/$productId'
     | '/owner/listings/new'
@@ -297,9 +326,11 @@ export interface FileRouteTypes {
     | '/dashboard/wishlist'
     | '/owner/bookings'
     | '/owner/earnings'
+    | '/profile/account'
     | '/admin'
     | '/dashboard'
     | '/owner'
+    | '/profile'
     | '/categories/$categorySlug'
     | '/products/$productId'
     | '/owner/listings/new'
@@ -313,6 +344,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/owner'
+    | '/profile'
     | '/_auth/login'
     | '/_auth/register'
     | '/_public/explore'
@@ -325,10 +357,12 @@ export interface FileRouteTypes {
     | '/dashboard/wishlist'
     | '/owner/bookings'
     | '/owner/earnings'
+    | '/profile/account'
     | '/_public/'
     | '/admin/'
     | '/dashboard/'
     | '/owner/'
+    | '/profile/'
     | '/_public/categories/$categorySlug'
     | '/_public/products/$productId'
     | '/owner/listings/new'
@@ -343,6 +377,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   DashboardRoute: typeof DashboardRouteWithChildren
   OwnerRoute: typeof OwnerRouteWithChildren
+  ProfileRoute: typeof ProfileRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -380,6 +415,13 @@ declare module '@tanstack/react-router' {
       path: '/owner'
       fullPath: '/owner'
       preLoaderRoute: typeof OwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/login': {
@@ -493,6 +535,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/owner/earnings'
       preLoaderRoute: typeof OwnerEarningsRouteImport
       parentRoute: typeof OwnerRoute
+    }
+    '/profile/': {
+      id: '/profile/'
+      path: '/'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof ProfileIndexRouteImport
+      parentRoute: typeof ProfileRoute
+    }
+    '/profile/account': {
+      id: '/profile/account'
+      path: '/account'
+      fullPath: '/profile/account'
+      preLoaderRoute: typeof ProfileAccountRouteImport
+      parentRoute: typeof ProfileRoute
     }
     '/_public/categories/': {
       id: '/_public/categories/'
@@ -626,12 +682,26 @@ const OwnerRouteChildren: OwnerRouteChildren = {
 
 const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
 
+interface ProfileRouteChildren {
+  ProfileAccountRoute: typeof ProfileAccountRoute
+  ProfileIndexRoute: typeof ProfileIndexRoute
+}
+
+const ProfileRouteChildren: ProfileRouteChildren = {
+  ProfileAccountRoute: ProfileAccountRoute,
+  ProfileIndexRoute: ProfileIndexRoute,
+}
+
+const ProfileRouteWithChildren =
+  ProfileRoute._addFileChildren(ProfileRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   DashboardRoute: DashboardRouteWithChildren,
   OwnerRoute: OwnerRouteWithChildren,
+  ProfileRoute: ProfileRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

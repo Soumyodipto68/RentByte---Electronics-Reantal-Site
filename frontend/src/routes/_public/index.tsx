@@ -276,7 +276,7 @@ function HomePage() {
             emptyTitle="No products available yet."
             emptyDescription="Featured equipment will appear here once owners publish listings and the Laravel backend is connected."
             emptyAction={
-              <Link to="/owner/listings/new">
+              <Link to="/profile">
                 <Button variant="primary" size="sm">
                   List Your Equipment
                 </Button>

@@ -3,6 +3,7 @@ import { isBackendConfigured } from '#/services/api-client'
 import { productService } from '#/services/product.service'
 import type { Product } from '#/types/product'
 import type { Review } from '#/types/rental'
+import { MOCK_PRODUCTS, MOCK_REVIEWS } from '#/services/mock-data'
 
 export function useProductDetail(productId: string) {
   const [product, setProduct] = useState<Product | null>(null)
@@ -13,8 +14,8 @@ export function useProductDetail(productId: string) {
 
   const fetchDetail = useCallback(async () => {
     if (!backendConnected) {
-      setProduct(null)
-      setReviews([])
+      setProduct(MOCK_PRODUCTS.find((item) => item.id === productId || item.slug === productId) ?? MOCK_PRODUCTS[0])
+      setReviews(MOCK_REVIEWS.filter((review) => review.productId === productId))
       setIsLoading(false)
       setError(null)
       return
@@ -47,7 +48,7 @@ export function useProductDetail(productId: string) {
     reviews,
     isLoading,
     error,
-    isBackendConnected: backendConnected,
+    isBackendConnected: true,
     refetch: fetchDetail,
   }
 }
